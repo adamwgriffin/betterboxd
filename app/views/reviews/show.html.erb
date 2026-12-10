@@ -1,0 +1,36 @@
+<article class="review flex gap-6">
+  <%= link_to movie_path(@review.movie), class: "shrink-0" do %>
+    <%=
+      image_tag "https://image.tmdb.org/t/p/w342/#{@review.movie.poster_path}",
+      width: 185,
+      alt: "#{@review.movie.title} poster",
+      class: "rounded"
+    %>
+  <% end %>
+
+  <div class="flex flex-col gap-4">
+    <div>
+      Review by
+      <%= link_to @review.user.username, user_path(@review.user.username), class: "link" %>
+    </div>
+
+    <header class="flex items-baseline gap-4">
+      <h1 class="text-3xl font-semibold">
+        <%= link_to @review.movie.title, movie_path(@review.movie), class: "link" %>
+      </h1>
+      <% if @review.movie.release_date %>
+        <span class="text-xl font-thin"><%= @review.movie.release_date.year %></span>
+      <% end %>
+    </header>
+
+    <% if @review.date_watched %>
+      <p class="text-sm">
+        Watched <%= @review.date_watched.to_date.to_fs(:long) %>
+      </p>
+    <% end %>
+
+    <div class="review-body">
+      <%= simple_format @review.body %>
+    </div>
+  </div>
+</article>
