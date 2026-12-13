@@ -1,0 +1,7 @@
+<%= turbo_frame_tag @review_comment do %>
+  <%= render "review_comments/form",
+    review: @review,
+    review_comment: @review_comment,
+    label: "Edit your comment",
+    submit_label: "Save" %>
+<% end %>

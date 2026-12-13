@@ -1,0 +1,26 @@
+<%# locals: (review_comment:) -%>
+<li id="comment-<%= review_comment.id %>" class="comment">
+  <%= turbo_frame_tag review_comment do %>
+    <div class="flex items-baseline gap-2 mb-1">
+      <%= link_to review_comment.user.username, user_path(review_comment.user.username), class: "link font-semibold" %>
+      <span class="text-sm font-thin">
+        <%= time_ago_in_words(review_comment.created_at) %> ago
+      </span>
+
+      <% if review_comment.user == Current.user %>
+        <div class="ml-auto flex items-baseline gap-3 text-sm">
+          <%= link_to "Edit", edit_review_comment_path(review_comment.review_id, review_comment), class: "link" %>
+          <%= button_to "Delete",
+            review_comment_path(review_comment.review_id, review_comment),
+            method: :delete,
+            class: "link cursor-pointer",
+            form: { data: { turbo_frame: "_top", turbo_confirm: "Delete this comment?" } }
+          %>
+        </div>
+      <% end %>
+    </div>
+    <div class="comment-body">
+      <%= simple_format review_comment.body %>
+    </div>
+  <% end %>
+</li>

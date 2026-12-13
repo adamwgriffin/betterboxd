@@ -237,5 +237,55 @@ movies_with_posters.each do |movie|
   end
 end
 
+puts "\nCreating review comments..."
+
+review_comment_templates = [
+  "Totally agree, this one gets better every time I watch it.",
+  "Great review! You put into words exactly what I felt watching it.",
+  "I respectfully disagree on the pacing, but you make some solid points.",
+  "Adding this to my watchlist right now.",
+  "The soundtrack alone deserves its own review.",
+  "Saw this in theaters and the experience was unforgettable.",
+  "Underrated take. More people need to see this.",
+  "I think the ending is what really elevates it.",
+  "Hard to believe how well this holds up today.",
+  "You should check out the director's other work if you haven't already."
+]
+
+author_reply_templates = [
+  "Thanks! Glad it resonated with you.",
+  "Fair point, I might need to give it another watch.",
+  "Appreciate it! Let me know what you think after you see it.",
+  "Ha, couldn't agree more."
+]
+
+review_comment_count = 0
+
+Review.includes(:user).find_each do |review|
+  # Avoid duplicate comments when re-running seeds
+  next if review.review_comments.exists?
+
+  commenters = (users - [ review.user ]).sample(rand(1..3))
+  bodies = commenters.map { |commenter| [ commenter, review_comment_templates.sample ] }
+
+  # Sometimes the review's author replies to the discussion
+  bodies << [ review.user, author_reply_templates.sample ] if rand < 0.5
+
+  # Spread the comments out between when the review was written and now,
+  # keeping them in conversation order
+  timestamps = bodies.map { rand(review.created_at..Time.current) }.sort
+
+  bodies.zip(timestamps).each do |(commenter, body), timestamp|
+    review.review_comments.create!(
+      user: commenter,
+      body: body,
+      created_at: timestamp,
+      updated_at: timestamp
+    )
+
+    review_comment_count += 1
+  end
+end
+
 puts "\n🎬 Development seed complete!"
-puts "Created #{User.count} users with #{follow_count} follow relationships, #{Movie.count} movies, and #{review_count} reviews"
+puts "Created #{User.count} users with #{follow_count} follow relationships, #{Movie.count} movies, #{review_count} reviews, and #{review_comment_count} review comments"

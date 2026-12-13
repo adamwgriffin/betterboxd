@@ -5,6 +5,9 @@ Rails.application.routes.draw do
   resources :movies, only: [ :index, :show ]
   resources :lists, only: [ :index ]
   resources :members, only: [ :index ]
+  resources :reviews, only: [ :show ] do
+    resources :comments, only: [ :create, :edit, :update, :destroy ], controller: "review_comments"
+  end
   resources :users, only: [ :show ], param: :username
 
   # Follow/unfollow routes

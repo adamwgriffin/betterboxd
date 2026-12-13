@@ -1,20 +1,26 @@
 <article class="review flex gap-4">
-  <%=
-    image_tag "https://image.tmdb.org/t/p/w185/#{locals[:movie].poster_path}",
-    width: 92,
-    alt: "#{locals[:movie].title} poster",
-    class: "rounded"
+  <%= 
+    link_to movie_path(locals[:movie]) do
   %>
+    <%=
+      image_tag "https://image.tmdb.org/t/p/w185/#{locals[:movie].poster_path}",
+      width: 92,
+      alt: "#{locals[:movie].title} poster",
+      class: "rounded"
+    %>
+  <% end %>
   <div class="flex flex-col gap-2">
     <header class="flex items-center gap-4">
       <h2 class="text-2xl font-semibold">
         <%= 
           link_to locals[:movie].title,
-            movie_path(locals[:movie]),
+            review_path(locals[:review]),
             class: "link"
         %>
       </h2>
-      <span class="text-lg font-thin"><%= locals[:movie].release_date.year %></span>
+      <span class="text-lg font-thin">
+        <%= locals[:movie].release_date.year %>
+      </span>
     </header>
     <div>
       <%=
