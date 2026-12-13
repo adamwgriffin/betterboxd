@@ -25,6 +25,7 @@ class User < ApplicationRecord
   has_many :followers, through: :followed_follows, source: :follower
 
   has_many :reviews, dependent: :destroy
+  has_many :review_comments, dependent: :destroy
 
   def name
     [ first_name, last_name ].reject(&:blank?).join(" ").presence

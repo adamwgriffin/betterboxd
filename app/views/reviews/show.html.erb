@@ -34,3 +34,28 @@
     </div>
   </div>
 </article>
+
+<section id="comments" class="mt-12">
+  <h2 class="section-heading">
+    <%= pluralize(@review_comments.size, "comment") %>
+  </h2>
+
+  <% if @review_comments.any? %>
+    <ul class="space-y-6 mb-8">
+      <%= render partial: "review_comments/review_comment", collection: @review_comments %>
+    </ul>
+  <% end %>
+
+  <% if authenticated? %>
+    <%= render "review_comments/form",
+      review: @review,
+      review_comment: @review_comment,
+      label: "Add a comment",
+      submit_label: "Post comment" %>
+  <% else %>
+    <p>
+      <%= link_to "Sign in", new_session_path, class: "link" %>
+      to leave a comment.
+    </p>
+  <% end %>
+</section>
